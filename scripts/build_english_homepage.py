@@ -35,6 +35,14 @@ def english_page():
     data = (ROOT / 'assets/homepage-locale.mjs').read_text()
     strings = json.loads(data[len(PREFIX):data.index(';\n\n')])
     page = (ROOT / 'index.html').read_text()
+    # Chinese-only navigation enhancement: do not copy its resources into en.html.
+    for asset, tag in (('homepage-nav.css', 'link'), ('homepage-nav.mjs', 'script')):
+        version = sha256((ROOT / 'assets' / asset).read_bytes()).hexdigest()[:12]
+        line = (f'  <link rel="stylesheet" href="assets/{asset}?v={version}">\n' if tag == 'link'
+                else f'  <script type="module" src="assets/{asset}?v={version}"></script>\n')
+        if page.count(line) != 1:
+            raise ValueError(f'Expected exactly one hash-bound Chinese navigation resource: {asset}')
+        page = page.replace(line, '', 1)
     for source, target in sorted(strings.items(), key=lambda item: -len(item[0])):
         page = page.replace(source, escape(target, quote=True))
     page = page.replace('lang="zh-CN"', 'lang="en"', 1)

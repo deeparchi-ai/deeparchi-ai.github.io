@@ -23,9 +23,25 @@ const li1Content = `        <p><strong>systems assessment</strong>: Clarify your
 const li1Block = li1Start + li1Content + li1End;
 const p3Anchor = p3Intro + p3Deliverables;
 
+// Permit exactly two Chinese-only navigation resources; keep the original byte gate.
+function withoutChineseNavigation(page) {
+  for (const asset of ['homepage-nav.css', 'homepage-nav.mjs']) {
+    const version = sha(read(`assets/${asset}`)).slice(0,12);
+    const line = asset.endsWith('.css')
+      ? `  <link rel="stylesheet" href="assets/${asset}?v=${version}">\n`
+      : `  <script type="module" src="assets/${asset}?v=${version}"></script>\n`;
+    assert.equal(page.split(line).length, 2, `${asset}: exactly one hash-bound resource`);
+    assert.ok(!english.includes(asset), 'English page stays unchanged');
+    page = page.replace(line, '');
+  }
+  assert.equal(sha(page), 'cf4e181ac1765d22c347f0451105afc7980499b4524f980b120524ecb7b056ad',
+    'verified 91ba293 Chinese homepage must survive byte-for-byte outside two resource lines');
+  return page;
+}
+
 function generatedEnglishPage() {
   const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
-  let generated = chinese;
+  let generated = withoutChineseNavigation(chinese);
   for (const [source,target] of Object.entries(EN).sort((a,b)=>b[0].length-a[0].length)) generated = generated.replaceAll(source,escape(target));
   return generated.replace('lang="zh-CN"','lang="en"').replace('href="en.html" lang="en" hreflang="en" aria-label="English homepage">English','href="index.html" lang="zh-CN" hreflang="zh-CN" aria-label="Chinese homepage">中文 (Chinese)');
 }
@@ -47,7 +63,7 @@ function validateEnglishOnlyBlock(document, generated) {
 }
 
 test('Chinese homepage preserves baseline bytes except language links, alternates and authorized asset versions', () => {
-  const stripped = chinese.replace(/  <link rel="alternate"[^>]+>\n/g, '')
+  const stripped = withoutChineseNavigation(chinese).replace(/  <link rel="alternate"[^>]+>\n/g, '')
     .replace('<a class="language-switch" href="en.html" lang="en" hreflang="en" aria-label="English homepage">English</a>', '');
   assert.equal(sha(unversion(stripped)), baseline.normalized_sha256['index.html']);
   for (const page of ['developers.html','privacy.html']) assert.equal(sha(unversion(read(page))), baseline.normalized_sha256[page], page);

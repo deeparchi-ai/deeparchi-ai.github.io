@@ -1,0 +1,14 @@
+/* Chinese homepage top navigation only; retain existing header/content geometry. */
+.homepage .nav-links{position:relative;min-height:44px;max-width:1240px}
+.homepage .nav-links a[aria-current="location"]{color:var(--blue);text-decoration:underline;text-underline-offset:6px}
+.homepage .nav-indicator{position:absolute;top:0;left:0;height:2px;min-width:44px;max-width:160px;background:var(--blue);pointer-events:none;transition:transform 180ms ease,width 180ms ease}
+@media(max-width:600px){
+  /* Keep the existing in-flow mobile disclosure, never a desktop sidebar. */
+  .homepage .nav-links{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .homepage .nav-indicator{transition:none}
+}
+@media(forced-colors:active){
+  .homepage .nav-indicator{background:Highlight}
+}
