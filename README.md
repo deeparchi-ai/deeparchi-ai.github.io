@@ -144,3 +144,25 @@ node --test tests/*.test.mjs
 保留现有未提交工作；首页恢复原品牌蓝与居中布局，主标题改为“AI原生服务，全新体验”。专业服务仅保留技术与战略洞察服务；在线工具为 Deep BLM、专利体检、制裁与出口管制速查、Source Slide Editor。原概念服务已从前端、样例、选择器和机器目录移除，接收端冻结 schema 不变。洞察 details/dialog 原始字节保持一致；专利应用仅文字改名，原十题评分不变。Node 与视觉测试按一服务、四工具和一个 Deep BLM A2A 样例更新。浏览器 socket 在编码沙箱受限，本次不尝试浏览器或启动服务器；视觉、DeepBLM 和公开移动截图由父流程另行验证与刷新现有预览。本次无提交、推送或发布。
 
 本次修正父环境验证：Node 54 项、Python unittest 15 项、`scripts/check_site.py`、`visual-smoke.py`、未修改的 `deepblm-smoke.py` 和 `git diff --check` 均通过。共享 CSS、冻结统计配置、洞察 details/dialog 全文均逐字一致；专利应用脚本仅变更名称和介绍字符串，评分与运行逻辑不变。独立在本地与公网预览真验 320/390/820/1440/1920 五档：原蓝色 `rgb(0, 102, 204)`、精确主标题、居中布局、一服务/四工具、删除旧服务、详情与焦点恢复、无 JS 全文/邮件入口、专利应用改名均通过，零页面错误与 POST。截图与 JSON 位于当前 profile `cache/scratch/homepage-centered-revision-evidence/`。现有临时预览链接已刷新：`https://camping-conviction-maine-indoor.trycloudflare.com/?internal_test=1`，统计关闭、禁止索引，不改正式首页。Cloudflare 会移除 `email_off` 标记；比较时仅忽略该标记，HTML 内容一致，CSS/JS/JSON 精确字节一致。该标记仅加在预览暂存文件，避免邮箱被自动改写而破坏无 JS 邮件入口。
+
+## 七篇核心洞察文章静态转载（2026-11-30）
+
+`insights/` 是中文文章库，按“战略与 AI 转型”和“Agent 架构”分组，另有且仅有七篇全文 HTML；`assets/insights.css` 独立提供品牌蓝、17/18px 正文字体、移动布局、本地图表及表格/代码横向滚动。页面无需 JavaScript，唯一 script 是不可执行的 JSON-LD。七篇保留公开页面的真实标题、原署名（邝谧或深度架构）、公众号名、发表日期、全部正文、参考资料、图注、19 张表和 6 张原图。图片按原始下载字节本地化，不依赖微信图片热链；已有 alt 保留，缺失 alt 按经目视核对的原图标题/图注补充。2026-11-30 表示本次官网转载编制日期，不表示历史观点已更新或已经上线。
+
+首页只新增 `<a href="insights/">核心洞察文章</a>` 一个普通页脚链接。英文生成器精确排除这个中文入口，英文页和 locale/site/nav JS 保持原字节；英文测试新增独立的精确链接守卫，剥离后仍执行原有完整字节指纹检查，原快照及其余冻结检查未放宽。`sitemap.xml` 收录 9 个现有可索引页面和新增 8 页，无推测的 lastmod；已有 noindex 的 intake 和编辑器内部 preview-host 不作为公开入口收录。`robots.txt` 声明站点地图。
+
+`scripts/build_insights.py`只用 Python 标准库，从任务 scratch 的 `raw/<slug>.html` 提取 `js_content`；缺原文、署名、日期或本地图像即失败，不填补正文。源文件、下载缓存和含来源 URL、原始 SHA256、正文规范化 SHA256/长度、图表数量、图片映射及清理记录的 `integrity.json` 留在任务 scratch，不纳入网站。规范化只移除 Unicode 空白，其他每个字符及顺序必须与最终 `#article-body` 相同。`tests/fixtures/insights-source-integrity.json` 固定七份公开原文的哈希、元数据及图像字节指纹，供仓库离线回归；无需提交原始微信 HTML/脚本。
+
+重新生成（`TASK_SCRATCH` 应指向具有已核实七份原始快照及 asset-cache 的本任务目录；`PYTHON` 指向现有 source/.venv/bin/python）：
+
+```sh
+"$PYTHON" scripts/build_insights.py --source-dir "$TASK_SCRATCH" --republish-date 2026-11-30
+"$PYTHON" scripts/build_english_homepage.py --check
+"$PYTHON" scripts/check_site.py
+"$PYTHON" -m unittest discover -s tests -p 'test_*.py' -v
+node --test tests/*.test.mjs
+git diff --check
+INSIGHTS_EVIDENCE_DIR="$TASK_SCRATCH" "$PYTHON" tests/insights-smoke.py
+```
+
+如果需要重新下载原图，可在允许联网且使用现有网络配置的环境为生成器加 `--download-assets`；原始七篇来源的 mobile-UA 获取脚本和下载证据在本任务 scratch。遇到 CAPTCHA 记录阻塞，不尝试绕过。`tests/test_insights.py` 独立解析最终 HTML，验证全文、元数据、结构化数据、19 张表、6 张本地图、站点地图与零执行脚本/外部资源，并覆盖截断参考文献、恶意链接/属性、缺原文及缺图片等失败场景。`tests/insights-smoke.py` 检查 8 页 × 320/390/820/1440 × JS/无 JS、computed font-size、图片加载、横向滚动和零外部请求；socket/浏览器失败会写证据并以非零状态退出，由父流程真跑验收，不算通过。

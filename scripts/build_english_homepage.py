@@ -23,6 +23,15 @@ LI1_SERVICES = '''        <!-- english-only:start:li1-services -->
         <!-- english-only:end:li1-services -->
 '''
 
+def without_article_library_entry(page):
+    # One authorized Chinese-only footer link. Keep the English document and
+    # runtime dictionary unchanged; reject missing, duplicated or moved entries.
+    entry = '<a href="insights/">核心洞察文章</a>'
+    footer = re.search(r'<footer\b[^>]*>[\s\S]*?</footer>', page)
+    if page.count(entry) != 1 or footer is None or entry not in footer[0]:
+        raise ValueError('Expected exactly one Chinese article-library footer entry')
+    return page.replace(entry, '', 1)
+
 def insert_li1_services(page):
     anchor = P3_INTRO + P3_DELIVERABLES
     if page.count(anchor) != 1:
@@ -34,7 +43,7 @@ def insert_li1_services(page):
 def english_page():
     data = (ROOT / 'assets/homepage-locale.mjs').read_text()
     strings = json.loads(data[len(PREFIX):data.index(';\n\n')])
-    page = (ROOT / 'index.html').read_text()
+    page = without_article_library_entry((ROOT / 'index.html').read_text())
     # Chinese-only navigation enhancement: do not copy its resources into en.html.
     for asset, tag in (('homepage-nav.css', 'link'), ('homepage-nav.mjs', 'script')):
         version = sha256((ROOT / 'assets' / asset).read_bytes()).hexdigest()[:12]

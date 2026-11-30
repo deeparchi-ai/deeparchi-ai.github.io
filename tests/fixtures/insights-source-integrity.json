@@ -1,0 +1,213 @@
+{
+  "normalization": "Remove Unicode whitespace only; preserve all other characters and ordering",
+  "republished": "2026-11-30",
+  "articles": [
+    {
+      "slug": "blm-framework",
+      "title": "战略转型方法论BLM扩展框架",
+      "author": "邝谧",
+      "publisher": "DeepArchi深度架构",
+      "date": "2026-05-15",
+      "source_url": "https://mp.weixin.qq.com/s/-WVQ5_ZzYOx5vtstK0HlOw",
+      "raw_sha256": "92e8d301c3c0c96ae64643932ec2d97cf81f83411716765b27aee425bf8f52f0",
+      "raw_bytes": 4294894,
+      "source_body_text_length": 15731,
+      "normalized_body_length": 15475,
+      "source_body_sha256": "c33a8578212a816fa2a54c1e9e325aed112e10b83bb53bb10e88fbfc7e10cd91",
+      "table_count": 2,
+      "source_image_count": 0,
+      "source_caption_count": 0,
+      "images": []
+    },
+    {
+      "slug": "leader-coding",
+      "title": "AI 时代，为什么一号位必须亲手 Coding？",
+      "author": "深度架构",
+      "publisher": "DeepArchi深度架构",
+      "date": "2026-11-08",
+      "source_url": "https://mp.weixin.qq.com/s/m1YKJeBDUe_YZN_DbnbAaw",
+      "raw_sha256": "568923f2cdd9d378c45f29cd8278776cb13fb665fbe83964bc3fbf20aa955cbf",
+      "raw_bytes": 3864836,
+      "source_body_text_length": 7022,
+      "normalized_body_length": 6857,
+      "source_body_sha256": "cc487d2a94f6bbe4b968c199df3dcbe5ea1abb1692f849b01420c08622cb207c",
+      "table_count": 0,
+      "source_image_count": 1,
+      "source_caption_count": 0,
+      "images": [
+        {
+          "source_url": "https://mmbiz.qpic.cn/mmbiz_png/qzl9XaHoPqulcLkDN9NJPXkadSngtPmsofhuC5DmlxdXLibcZpaia9JjjaM4myp14sI8KlFcsCgKHQoCX1rJ4E0mtyNILfbOE1nhKyiaehEETs/640?from=appmsg",
+          "path": "insights/images/f95f953549df99c0590594db.png",
+          "sha256": "0c56a976c3f9812b75a67e6e21c6fc5497912dfb3afad89ae19f1a70af63e4dc",
+          "bytes": 106566,
+          "alt": "三类证据，回答三个不同的问题",
+          "source_alt": "",
+          "alt_provenance": "visually reviewed original image title/caption",
+          "local_exists": true,
+          "dimensions": [
+            1080,
+            800
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "collaboration-ai",
+      "title": "为什么协同平台是AI转型的最佳切入点",
+      "author": "邝谧",
+      "publisher": "DeepArchi深度架构",
+      "date": "2026-05-25",
+      "source_url": "https://mp.weixin.qq.com/s/_4BRAfhHLcn3Ke_WbCBvLA",
+      "raw_sha256": "ebbcac9593c969412214179ff6a1bd531b326482b0a2494cefa524b72fef2a57",
+      "raw_bytes": 3827725,
+      "source_body_text_length": 3972,
+      "normalized_body_length": 3905,
+      "source_body_sha256": "9456b69df672ad617f9fa020721ff06b275469cffaaf40e96a72972faea495a7",
+      "table_count": 2,
+      "source_image_count": 0,
+      "source_caption_count": 0,
+      "images": []
+    },
+    {
+      "slug": "architecture-transformation",
+      "title": "第四次战略转型：为什么 AI 时代的核心是企业架构驱动",
+      "author": "邝谧",
+      "publisher": "DeepArchi深度架构",
+      "date": "2026-06-04",
+      "source_url": "https://mp.weixin.qq.com/s/W-yaxe_TxA3HN7-JkUfuKg",
+      "raw_sha256": "829214f847b1bf3719fd02306fa2d47156d895a647a2e18c9028d915cdc86209",
+      "raw_bytes": 3834223,
+      "source_body_text_length": 2898,
+      "normalized_body_length": 2831,
+      "source_body_sha256": "7df3ff35847c680e6a4584dbf3b1b31180f41e2aff2249459e6c160086375b84",
+      "table_count": 1,
+      "source_image_count": 2,
+      "source_caption_count": 0,
+      "images": [
+        {
+          "source_url": "https://mmbiz.qpic.cn/mmbiz_png/R5vIIY4OfOoicA9dpW1CzriaCRSv7lPEMBTJ02bFpP16GicRkhdTAic6yI0gXcEaxj93JHE1shu2eJPrjW2TycAakvOdwTAjMFIsssmNiaWmV1pk/640?from=appmsg",
+          "path": "insights/images/be7b6d651228318541dfab86.png",
+          "sha256": "fc1a1c780f486c9564fbbfa847d3490091662932d5506455c55fe93990cb6cd7",
+          "bytes": 70314,
+          "alt": "四次战略转型总览",
+          "source_alt": "四次战略转型总览",
+          "alt_provenance": "source attribute",
+          "local_exists": true,
+          "dimensions": [
+            1040,
+            560
+          ]
+        },
+        {
+          "source_url": "https://mmbiz.qpic.cn/mmbiz_png/R5vIIY4OfOrUvbQl6Obv3RG2kwHnLM3IdlmCkyW1hQNbEVCk8ibibICS5N5yptzzUvXCIJmibHbvV2pEUtNOAdq3zicDHQxszyLVicCEdvG9Fea8/640?from=appmsg",
+          "path": "insights/images/0a36c5e78cbb40ace9f7d3e5.png",
+          "sha256": "fee29367f4e22d861d82a8d0bd13a2a7c56390aca5e87d2dff0211437b4044f6",
+          "bytes": 55455,
+          "alt": "企业架构驱动的三层治理",
+          "source_alt": "企业架构驱动的三层治理",
+          "alt_provenance": "source attribute",
+          "local_exists": true,
+          "dimensions": [
+            1040,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tacit-knowledge",
+      "title": "AI转型中的隐性知识获取：从 Polanyi 到 GenAI SECI 的战略管理理论基础",
+      "author": "邝谧",
+      "publisher": "DeepArchi深度架构",
+      "date": "2026-06-26",
+      "source_url": "https://mp.weixin.qq.com/s/-87NRHhzDBDxZ_HhChgPTA",
+      "raw_sha256": "8245c3c4fc028823c0ddd865507e7f0a2cf5a85773e6ce208e3312155f0001c5",
+      "raw_bytes": 4013647,
+      "source_body_text_length": 16597,
+      "normalized_body_length": 15371,
+      "source_body_sha256": "a234d4ff04ffd31bf06e74bef11aa3d617d7b6a1f2b35f298829ce6733dfe999",
+      "table_count": 7,
+      "source_image_count": 0,
+      "source_caption_count": 0,
+      "images": []
+    },
+    {
+      "slug": "a2a-verifiable-delegation",
+      "title": "A2A的架构本质：从智能体互联走向可验证委托",
+      "author": "深度架构",
+      "publisher": "DeepArchi深度架构",
+      "date": "2026-10-20",
+      "source_url": "https://mp.weixin.qq.com/s/UCoNh_YRjykbPDAULXUzHQ",
+      "raw_sha256": "873c695e1d08bda4008f4438161a384ba9dcafda57444e69f201be568480b169",
+      "raw_bytes": 3901601,
+      "source_body_text_length": 11919,
+      "normalized_body_length": 11677,
+      "source_body_sha256": "8945ec4e28c8b51781c82379e83e35f28d9f13a51b0a6fafa4ec65253b732f28",
+      "table_count": 3,
+      "source_image_count": 2,
+      "source_caption_count": 0,
+      "images": [
+        {
+          "source_url": "https://mmbiz.qpic.cn/mmbiz_png/qzl9XaHoPqtA8ZKGILHbsN7zBwIRlfN2Hia5HfYFaxCOSS2KrP7eZnIVucnMa4rwDhMicK1DibvBxhMmrl2ggibUQpn4l16jsiaTtE6GpHgEcb0U/640?from=appmsg",
+          "path": "insights/images/5ffcfb195f94483a1840204f.png",
+          "sha256": "2933078ef116a13f280ce369d15e54d6952d98742a8ed5df08e53cc8bff11686",
+          "bytes": 214762,
+          "alt": "图1：A2A 的逻辑协议架构及其与本域工具集成的关系",
+          "source_alt": "",
+          "alt_provenance": "visually reviewed original image title/caption",
+          "local_exists": true,
+          "dimensions": [
+            1080,
+            1107
+          ]
+        },
+        {
+          "source_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/qzl9XaHoPqtXdV5x1UC7HprK9qPw6FN9iawAC0z4ibHZH2c6Kt0RuqzX83nqmic48K66905NROJic8ymbyzX0xwv1SALC4nqgIvpibEFyfB9CZI4/640?from=appmsg",
+          "path": "insights/images/e7989f35f626bd0e8d2d3038.png",
+          "sha256": "f569a68cffa4320912f7a9787d13356feec9fdf5ec281851193bd2d18ed215a9",
+          "bytes": 278811,
+          "alt": "图2：可验证委托的应用层治理反馈",
+          "source_alt": "",
+          "alt_provenance": "visually reviewed original image title/caption",
+          "local_exists": true,
+          "dimensions": [
+            1080,
+            1193
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "a2a-http",
+      "title": "A2A 能否成为 AI 时代的 HTTP：四个决定性问题",
+      "author": "深度架构",
+      "publisher": "DeepArchi深度架构",
+      "date": "2026-11-07",
+      "source_url": "https://mp.weixin.qq.com/s/iIL57aL44GOcY5IpoNylLA",
+      "raw_sha256": "83fd61730a68818a053c576227900f2653a67cfce5bbb31bbc7a27cf9102fe73",
+      "raw_bytes": 3856898,
+      "source_body_text_length": 4086,
+      "normalized_body_length": 3876,
+      "source_body_sha256": "94fab7586f4457c8e6d857be900107e7e2b64669edd1550c4a5a0ccc654a191d",
+      "table_count": 4,
+      "source_image_count": 1,
+      "source_caption_count": 0,
+      "images": [
+        {
+          "source_url": "https://mmbiz.qpic.cn/mmbiz_png/qzl9XaHoPqsArQvicncS0l8WSI58ibqibLYg7JfYZibhn6V4xMPsDyBnJP8BtuDGttynOv92DktsKExP4o3aCwTiaKfZia7mnqJ1Wesiceb6PwsypQ/640?from=appmsg",
+          "path": "insights/images/0d9d6a826a28ea35cf9b1c33.png",
+          "sha256": "b1dbb6bbeca8e9276d3500b4a792eba5be8d83d8d2b8bae53a62c648931d446f",
+          "bytes": 156793,
+          "alt": "A2A 能否成为默认协议：四个决定性问题",
+          "source_alt": "",
+          "alt_provenance": "visually reviewed original image title/caption",
+          "local_exists": true,
+          "dimensions": [
+            1080,
+            900
+          ]
+        }
+      ]
+    }
+  ]
+}

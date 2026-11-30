@@ -1,0 +1,29 @@
+name: Seven core articles
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  insights-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create virtual environment and install dev dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-dev.txt
+      - name: Install Chromium and Linux browser dependencies
+        run: .venv/bin/python -m playwright install --with-deps chromium
+      - name: Check seven articles and library at four widths, with and without JavaScript
+        run: .venv/bin/python tests/insights-smoke.py
