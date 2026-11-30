@@ -36,6 +36,8 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Check desktop and mobile browser scenarios
         run: .venv/bin/python tests/visual-smoke.py
+      - name: Check seven core articles across mobile and desktop, with and without JavaScript
+        run: .venv/bin/python tests/insights-smoke.py
       - name: Check Deep BLM desktop workbench and mobile companion
         run: .venv/bin/python tests/deepblm-smoke.py
       - name: Check Deep BLM deep UX review and session workflows

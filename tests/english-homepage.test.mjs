@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const baseline = JSON.parse(read('tests/fixtures/english-baseline.json'));
 const english = read('en.html');
-const chinese = read('index.html');
+const chinese = withoutArticleLibraryEntry(read('index.html'));
 const sha = text => createHash('sha256').update(text).digest('hex');
 const unversion = html => html.replace(/(assets\/(?:site.mjs|homepage.css)\?v=)[a-f0-9]{12}/g, '$1HASH');
 const p3Intro = '        <p>For specific technology choices, product plans, competitive strategies or business development needs, we conduct focused research and solution design, with action preparation, implementation coordination and review support within the agreed scope.</p>\n';
@@ -22,6 +22,16 @@ const li1Content = `        <p><strong>systems assessment</strong>: Clarify your
 `;
 const li1Block = li1Start + li1Content + li1End;
 const p3Anchor = p3Intro + p3Deliverables;
+
+// Permit only this exact Chinese-only footer entry; the original byte gate below
+// still checks the whole remaining document against its unchanged fingerprint.
+function withoutArticleLibraryEntry(page) {
+  const entry = '<a href="insights/">核心洞察文章</a>';
+  assert.equal(page.split(entry).length, 2, 'exactly one authorized article entry');
+  assert.ok(page.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0].includes(entry), 'article entry stays in footer');
+  assert.ok(!english.includes('insights/'), 'English page remains byte-identical');
+  return page.replace(entry, '');
+}
 
 // Permit exactly two Chinese-only navigation resources; keep the original byte gate.
 function withoutChineseNavigation(page) {
